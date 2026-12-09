@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebNAI Data Analysis</title>
+    <link rel="stylesheet" href="css/data_analysis.css">
+</head>
+<body>
+    <a class="back" href="index.html">← 메인으로</a>
+
+    <form id="dataAnalysisForm">
+        <div class="file_input">
+            CSV 파일을 업로드하세요: <input type="file" id="fileInput" accept=".csv" required>
+        </div>
+
+        <div id="columnSelection" style="display: none;">
+            <div id="columnInfo">
+                <h3>CSV 열 정보</h3>
+                <ul id="columnList"></ul>
+            </div>
+
+            <div class="select_features">
+                <h3>독립변수 선택</h3>
+                <div id="featureList"></div>
+            </div>
+
+            <div class="select_target">
+                <h3>종속변수 선택</h3>
+                <div id="targetList"></div>
+            </div>
+        </div>
+
+        <div class="select_method">
+            분석 방법을 선택하세요:
+            <select id="methodSelect">
+                <option value="" selected disabled>분석 방법 선택</option>
+                <option value="linearRegression">선형 회귀</option>
+                <option value="logisticRegression">로지스틱 회귀</option>
+                <option value="decisionTree">결정 트리</option>
+                <option value="clustering">군집 분석</option>
+                <option value="association">연관 분석</option>
+            </select>
+        </div>
+
+        <div class="analyze_button">
+            <button id="analyzeButton" type="submit">분석 시작</button>
+        </div>
+    </form>
+
+    <div id="resultArea" style="display: none;">
+        <h2>분석 결과</h2>
+        <p id="resultMessage"></p>
+        <div id="resultDetails"></div>
+
+        <button id="visualizeButton" type="button">시각화</button>
+        <p id="visualizationMessage" style="display: none;"></p>
+
+        <div id="visualizationArea" style="display: none;">
+            <h3>시각화 결과</h3>
+            <canvas id="visualization"></canvas>
+        </div>
+    </div>
+
+    <script src="js/data_analysis.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</body>
+</html>
